@@ -72,6 +72,7 @@ PairOrder AlgoPairOrder::GetTargetPairOrder(stra::TradingType tradingTypeOrder, 
     }
 
     // filter passive amount < active amount
+    /*
     if (tradingTypeOrder == stra::MAKER_TAKER) {
         if (tradingTypeOffset == stra::OPEN_SHORT) {
             double activeBidAmount1 = 0.0;
@@ -118,6 +119,7 @@ PairOrder AlgoPairOrder::GetTargetPairOrder(stra::TradingType tradingTypeOrder, 
             }
         }
     }
+    */
 
 
     if (tradingTypeOrder == stra::TAKER_TAKER) {
