@@ -24,7 +24,7 @@
         "pairTrading": {
             "activeAccountId": "10000",
             "passiveAccountId": "10001",
-            "pairKeys": ["BINANCE.USDT_SWAP.DOGE-USDT|GATEIO.USDT_SWAP.DOGE-USDT"],
+            "pairKeys": ["BINANCE.USDT_SWAP.DOGE-USDT|GATEIO.USDT_SWAP.DOGE-USDT", "BINANCE.USDT_SWAP.DOT-USDT|GATEIO.USDT_SWAP.DOT-USDT"],
 
             "_note_smoke_maxPositionValue": "【冒烟】500000 -> 1000。这是跨对子的总持仓闸门（超了只平不开），不是单对子上限。下面 maxAmount=100 时两条腿合计约 200 USDT，1000 留 5 倍余量。填 0 = 关掉这道闸。",
             "maxPositionValue": "1000",
@@ -52,9 +52,14 @@
                     "cmdType": 3,
                     "profitPct": -0.002,
                     "closeRemainVolume": 0
+                },
+                {
+                    "pairKey": "BINANCE.USDT_SWAP.DOT-USDT|GATEIO.USDT_SWAP.DOT-USDT",
+                    "cmdType": 3,
+                    "profitPct": -0.002,
+                    "closeRemainVolume": 0
                 }
             ],
-
             "_note": "策略参数。时间字段以秒为单位（结构体里是微秒，解析时换算）。",
             "_note_quantile": "quantileUp/Dn 决定价差带的两个边界。⚠️ 方向和直觉相反：Up 越大、Dn 越小，边界越靠外，**越难**碰到（触发要求价差严格越过边界）。想更容易开仓要把 Up 往 0.5 调、Dn 往 0.5 调。",
             "_note_minSamples": "spreadStatsMinSamples 是预热门槛：默认 5，攒够这么多样本才开始算阈值。",
@@ -184,7 +189,7 @@
             "spreadNoRegressionSec": "300",
 
             "fundingAbnormalUsdt": "30",
-            
+
             "tinyCloseEnabled": false,
             "tinyCloseThresholdUsdt": "5",
             "tinyCloseScanIntervalSec": "60",
