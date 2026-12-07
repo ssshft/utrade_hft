@@ -1029,13 +1029,9 @@ void AlgoContext::OnOrder(const pubsub::OrderResponse& orderResponse) {
   
         int64_t algoId = 0;
         int64_t pairId = 0;
-        std::vector<std::string> v;
-        splitString(orderResponse.strategyRef, v, "_");
-        if (v.size() >= 2) {
-            algoId = stoll(v[0]);
-            pairId = stoll(v[1]);
-        }
-        else {
+        // 零分配解析（旧实现 splitString + stoll 每笔回报一次 malloc 一次 vector 分配，
+        // 见 ParseStrategyRef 的注释）。
+        if (!crypto::parse_strategy_ref(orderResponse.strategyRef, sizeof(orderResponse.strategyRef), algoId, pairId)) {
             LOG_WARN("OnOrder: strategyRef 解析失败，定位不到算法单/对子 -> 丢弃该回报 strategyRef:{}", orderResponse.strategyRef);
             return;
         }

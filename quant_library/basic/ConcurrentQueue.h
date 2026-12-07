@@ -12,7 +12,7 @@ public:
 		q = new moodycamel::ConcurrentQueue<T>(Size);
 	}
 
-	void Push(T data) {
+	void Push(const T& data) {
 		q->enqueue(data);
 	}
 
